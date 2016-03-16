@@ -1,5 +1,8 @@
 ### Create the VM
-`vboxmanage createvm --name Win7 --ostype Windows7_64 --register`
+```
+vboxmanage list ostypes|grep Windows
+vboxmanage createvm --name Win7 --ostype Windows7_64 --register
+```
 
 ### Modify the VM
 ```
