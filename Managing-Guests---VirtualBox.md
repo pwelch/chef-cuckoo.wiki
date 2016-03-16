@@ -2,23 +2,33 @@
 `vboxmanage createvm --name Win7 --ostype Windows7_64 --register`
 
 ### Modify the VM
-`vboxmanage modifyvm Win7 --cpus 1 --memory 2048 --vrdeport "5041-5049" \`
-  `--vrde on --audio none --vram 32 --acpi on --ioapic on  --rtcuseutc on \`
-  `--cpuhotplug on --pae on --hwvirtex on`
+```
+vboxmanage modifyvm Win7 --cpus 1 --memory 2048 --vrdeport "5041-5049" \
+--vrde on --audio none --vram 32 --acpi on --ioapic on  --rtcuseutc on \
+--cpuhotplug on --pae on --hwvirtex on
+```
 
 ### Create and attach HDD and SATA controller
+```
 vboxmanage createhd --filename /home/cuckoo/VirtualBox\ VMs/Win7/win7.vid --size 8192
 vboxmanage storagectl Win7 --name "SATA controller" --add sata
 vboxmanage storageattach Win7 --storagectl "SATA controller" --port 0 --device 0 --type hdd --medium /home/cuckoo/VirtualBox\ VMs/Win7/win7.vid
+```
 
 ### Create IDE controller and attach DVD
+```
 vboxmanage storagectl Win7 --name "IDE controller" --add ide
 vboxmanage storageattach Win7 --storagectl "IDE controller"  --port 0 --device 0 --type dvddrive --medium Win7DVD.iso
+```
 
 ### Start VM
+```
 vboxmanage startvm Win7 --type headless
 vboxmanage showvminfo "Win7" |grep VRDE:
+```
 
 ### Power off and delete
+```
 vboxmanage controlvm Win7 poweroff
 vboxmanage unregistervm Win7 --delete
+```
