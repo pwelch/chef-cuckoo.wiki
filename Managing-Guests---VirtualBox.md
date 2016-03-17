@@ -32,7 +32,7 @@ vboxmanage showvminfo "Win7" |grep VRDE:
 
 ### Accessing VM
 
-Use an RDP client such as (this one](https://itunes.apple.com/us/app/microsoft-remote-desktop/id715768417?mt=12)
+Use an RDP client such as [this one](https://itunes.apple.com/us/app/microsoft-remote-desktop/id715768417?mt=12)
 
 ```
 # Find the RDP port
