@@ -30,6 +30,14 @@ vboxmanage startvm Win7 --type headless
 vboxmanage showvminfo "Win7" |grep VRDE:
 ```
 
+### Accessing VM
+
+Use an RDP client such as (this one](https://itunes.apple.com/us/app/microsoft-remote-desktop/id715768417?mt=12)
+
+```
+# Find the RDP port
+vboxmanage showvminfo "Win7" |grep VRDE:
+```
 ### Power off and delete
 ```
 vboxmanage controlvm Win7 poweroff
