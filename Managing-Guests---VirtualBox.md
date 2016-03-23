@@ -33,7 +33,6 @@ vboxmanage storageattach Win7 --storagectl "IDE controller"  --port 0 --device 0
 ### Start VM
 ```
 vboxmanage startvm Win7 --type headless
-vboxmanage showvminfo "Win7" |grep VRDE:
 ```
 
 ### Accessing VM
