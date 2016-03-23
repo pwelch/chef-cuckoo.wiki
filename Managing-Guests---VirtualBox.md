@@ -19,7 +19,7 @@ vboxmanage modifyvm Win7 --cpus 1 --memory 2048 --vrdeport "5041-5049" \
 
 ### Create and attach HDD and SATA controller
 ```
-vboxmanage createhd --filename /home/cuckoo/VirtualBox\ VMs/Win7/win7.vdi --size 8192
+vboxmanage createhd --filename /home/cuckoo/VirtualBox\ VMs/Win7/win7.vdi --size 10240
 vboxmanage storagectl Win7 --name "SATA controller" --add sata
 vboxmanage storageattach Win7 --storagectl "SATA controller" --port 0 --device 0 --type hdd --medium /home/cuckoo/VirtualBox\ VMs/Win7/win7.vdi
 ```
