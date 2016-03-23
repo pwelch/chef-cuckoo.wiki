@@ -1,3 +1,9 @@
+Example commands for managing a Windows Virtualbox Guest VM.
+
+Assumes:
+* VM named Win7
+* Windows ISO named Win7DVD.iso
+
 ### Create the VM
 ```
 vboxmanage list ostypes|grep Windows
