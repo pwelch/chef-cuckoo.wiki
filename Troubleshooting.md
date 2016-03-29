@@ -1,5 +1,7 @@
-Unable to bind result server error
-----------------------------------
+### Cuckoo FAQ
+Cuckoo FAQ can be found [here](https://github.com/cuckoosandbox/cuckoo/blob/master/docs/book/src/faq/index.rst)
+
+### Unable to bind result server error
 
 At Cuckoo startup if you get an error message like this one::
 
