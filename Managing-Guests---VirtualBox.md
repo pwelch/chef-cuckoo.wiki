@@ -65,6 +65,16 @@ VBoxManage hostonlyif create
 # Configure vboxnet0.
 VBoxManage hostonlyif ipconfig vboxnet0 --ip 192.168.56.1 --netmask 255.255.255.0
 ```
+
+### Saving VM
+```
+VBoxManage snapshot Win7 take Win7Snapshot --pause
+
+# Power off the machine and restore VM
+$ VBoxManage controlvm Win7 poweroff
+$ VBoxManage snapshot Win7Snapshot restorecurrent
+```
+
 ### Power off and delete
 ```
 vboxmanage controlvm Win7 poweroff
