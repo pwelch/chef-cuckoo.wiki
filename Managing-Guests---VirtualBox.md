@@ -73,7 +73,7 @@ VBoxManage snapshot Win7 take Win7Snapshot --pause
 
 # Power off the machine and restore VM
 $ VBoxManage controlvm Win7 poweroff
-$ VBoxManage snapshot Win7Snapshot restorecurrent
+$ VBoxManage snapshot Win7 restorecurrent
 ```
 
 ### Power off and delete
