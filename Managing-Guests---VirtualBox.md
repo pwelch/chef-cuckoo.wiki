@@ -44,8 +44,9 @@ Use an RDP client such as [this one](https://itunes.apple.com/us/app/microsoft-r
 vboxmanage showvminfo "Win7" |grep VRDE:
 ```
 
-## VM Internet Access
+### VM Networking
 
+VM Internet Access
 Allow access for the VM as mentioned [here](https://downloads.cuckoosandbox.org/docs/installation/guest/network.html)
 
 ```
@@ -54,6 +55,15 @@ sudo iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 sudo iptables -A POSTROUTING -t nat -j MASQUERADE
 
 sudo sysctl -w net.ipv4.ip_forward=1
+```
+
+Virtualbox hostonly interface. Fixes [Unable to bind result server error](https://github.com/pwelch/chef-cuckoo/wiki/Troubleshooting#unable-to-bind-result-server-error)
+```
+# If the hostonly interface vboxnet0 does not exist already.
+VBoxManage hostonlyif create
+
+# Configure vboxnet0.
+VBoxManage hostonlyif ipconfig vboxnet0 --ip 192.168.56.1 --netmask 255.255.255.0
 ```
 ### Power off and delete
 ```
