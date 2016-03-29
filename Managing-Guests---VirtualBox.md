@@ -43,6 +43,18 @@ Use an RDP client such as [this one](https://itunes.apple.com/us/app/microsoft-r
 # Find the RDP port
 vboxmanage showvminfo "Win7" |grep VRDE:
 ```
+
+## VM Internet Access
+
+Allow access for the VM as mentioned [here](https://downloads.cuckoosandbox.org/docs/installation/guest/network.html)
+
+```
+sudo iptables -A FORWARD -o eth0 -i vboxnet0 -s 192.168.56.0/24 -m conntrack --ctstate NEW -j ACCEPT
+sudo iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+sudo iptables -A POSTROUTING -t nat -j MASQUERADE
+
+sudo sysctl -w net.ipv4.ip_forward=1
+```
 ### Power off and delete
 ```
 vboxmanage controlvm Win7 poweroff
